@@ -1,0 +1,1 @@
+return api.productExtension("ProductCost").getAt("attribute1")

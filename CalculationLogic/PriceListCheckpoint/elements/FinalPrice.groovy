@@ -1,0 +1,1 @@
+return out.CalculatedAdjustment + out.CalculatedTax + out.ListPrice

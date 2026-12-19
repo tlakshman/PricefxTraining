@@ -1,0 +1,1 @@
+return out.Results.find()?.MarginPct ?: 0.0

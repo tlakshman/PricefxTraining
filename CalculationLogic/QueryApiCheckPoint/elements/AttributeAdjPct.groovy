@@ -1,0 +1,1 @@
+return out.Results.find()?.AttributeAdj ?: 0.0

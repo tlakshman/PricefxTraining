@@ -1,0 +1,1 @@
+return api.find('PCOMP', 0, api.getMaxFindResultsLimit(), "-price", null, null).getAt(0).price

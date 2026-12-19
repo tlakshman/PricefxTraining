@@ -1,0 +1,1 @@
+return out.Calculations?.TaxAdjPct ?: 0.0 as BigDecimal

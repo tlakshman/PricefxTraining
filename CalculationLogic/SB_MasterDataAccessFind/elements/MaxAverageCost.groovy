@@ -1,0 +1,1 @@
+return api.find('PX', 0, api.getMaxFindResultsLimit(), null, [attribute1: "MAX"], false, Filter.equal("name", "ProductCost")).getAt(0).attribute1

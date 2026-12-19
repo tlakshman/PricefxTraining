@@ -1,0 +1,1 @@
+return api.customer("customerId", "CD-00004")
