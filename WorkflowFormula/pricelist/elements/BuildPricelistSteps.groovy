@@ -26,12 +26,25 @@ def queryData = qapi.source(pli, [pli.sku(), pli.MarginAdjPct])
 
 
 queryData.each{
-    workflow.addApprovalStep("Approval level ${it.MarginThreshold} not met for product ${it.sku}")
-            .withUserGroupApprovers("ProductManager")
-            .withMinApprovalsNeeded(2)
-            .withReasons("Margin for ${it.sku} is only ${it.MarginAdjPct}, should be atleast ${it.MarginThreshold}")
+    if (it.MarginAdjPct == 0.0){
+        workflow.addApprovalStep("${it.MarginAdjPct} is missing for product ${it.sku}")
+                .withUserGroupApprovers("ProductManager")
+                .withMinApprovalsNeeded(2)
+                .withReasons("MarginAdjPct for ${it.sku} is 0.0")
 
-    workflow.addWatcherStep("Approval level ${it.MarginThreshold} not met for product ${it.sku}")
-            .withUserGroupWatchers("PriceManager")
-            .withReasons("Margin for ${it.sku} is only ${it.MarginAdjPct}, should be atleast ${it.MarginThreshold}")
+        workflow.addWatcherStep("${it.MarginAdjPct} is missing for product ${it.sku}")
+                .withUserGroupWatchers("PriceManager")
+                .withReasons("MarginAdjPct for ${it.sku} is 0.0")
+
+    }
+    else {
+        workflow.addApprovalStep("Approval level ${it.MarginThreshold} not met for product ${it.sku}")
+                .withUserGroupApprovers("ProductManager")
+                .withMinApprovalsNeeded(2)
+                .withReasons("Margin for ${it.sku} is only ${it.MarginAdjPct}, should be atleast ${it.MarginThreshold}")
+
+        workflow.addWatcherStep("Approval level ${it.MarginThreshold} not met for product ${it.sku}")
+                .withUserGroupWatchers("PriceManager")
+                .withReasons("Margin for ${it.sku} is only ${it.MarginAdjPct}, should be atleast ${it.MarginThreshold}")
+    }
 }
