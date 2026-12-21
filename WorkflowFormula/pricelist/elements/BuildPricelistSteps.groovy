@@ -24,9 +24,14 @@ def queryData = qapi.source(pli, [pli.sku(), pli.MarginAdjPct])
                 })
         .stream{it.collect{it}}
 
+
 queryData.each{
     workflow.addApprovalStep("Approval level ${it.MarginThreshold} not met for product ${it.sku}")
             .withUserGroupApprovers("ProductManager")
             .withMinApprovalsNeeded(2)
+            .withReasons("Margin for ${it.sku} is only ${it.MarginAdjPct}, should be atleast ${it.MarginThreshold}")
+
+    workflow.addWatcherStep("Approval level ${it.MarginThreshold} not met for product ${it.sku}")
+            .withUserGroupWatchers("PriceManager")
             .withReasons("Margin for ${it.sku} is only ${it.MarginAdjPct}, should be atleast ${it.MarginThreshold}")
 }
